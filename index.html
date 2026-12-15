@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARSLAN-MD ⚡ — Multi-Server WhatsApp Bot | ARSLAN TECH'S</title>
+  <meta name="description" content="ARSLAN-MD — official multi-server WhatsApp bot linking panel by ARSLAN TECH'S. Pick a node, enter your number, get your pairing code.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#131336; --paper:#ffffff; --bg:#eef0ff; --soft:#f6f6fe;
+      --line:#131336; --mut:#5b5b7a; --mut-dark:#9ca3af;
+      --row-line:rgba(255,255,255,.10);
+      --violet:#7c3aed; --blue:#2563eb; --cyan:#06b6d4;
+      --green:#10b981; --red:#ef4444;
+      --grad:linear-gradient(120deg,#7c3aed,#2563eb);
+      --grad-full:linear-gradient(92deg,#7c3aed,#2563eb,#06b6d4);
+      --dark-grad:linear-gradient(160deg,#1d1445 0%,#131336 70%);
+      --r:18px;
+      --shadow:0 24px 46px -22px rgba(76,29,149,.30);
+      --shadow-grad:0 14px 28px -12px rgba(124,58,237,.55);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    html,body{overflow-x:hidden;}
+    body{
+      font-family:'Inter',sans-serif; background:var(--bg); color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      background-image:
+        radial-gradient(620px 320px at 92% -60px, rgba(124,58,237,.14), transparent 65%),
+        radial-gradient(560px 300px at -140px 34%, rgba(6,182,212,.10), transparent 65%),
+        radial-gradient(700px 380px at 110% 78%, rgba(37,99,235,.08), transparent 65%);
+      background-repeat:no-repeat;
+    }
+    ::selection{background:var(--violet);color:#fff;}
+    button{font-family:inherit;}
+    .mono{font-family:'Space Mono',monospace;}
+    a{color:inherit;}
+    :focus-visible{outline:3px solid rgba(124,58,237,.45);outline-offset:2px;}
+
+    /* ---------- TOP BAR ---------- */
+    .topbar{
+      position:fixed;top:0;left:0;right:0;z-index:60;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px clamp(16px,4vw,40px);
+      background:rgba(255,255,255,.85);
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      border-bottom:1px solid #e0e0f6;color:var(--ink);
+      font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    }
+    .topbar .brand{font-weight:700;}
+    .topbar nav{display:flex;gap:clamp(14px,3vw,30px);}
+    .topbar nav a{text-decoration:none;color:var(--ink);font-weight:700;}
+    .topbar nav a:hover{color:var(--violet);}
+
+    /* ---------- LAYOUT ---------- */
+    .container{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,40px);}
+    .section{padding:clamp(44px,7vw,76px) 0 0;scroll-margin-top:86px;}
+    .band{scroll-margin-top:86px;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+    /* ---------- HERO ---------- */
+    .hero{padding-top:clamp(96px,14vh,136px);padding-bottom:clamp(24px,3.5vw,38px);animation:fadeUp .6s ease both;}
+    .hero-eyebrow{
+      font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+      letter-spacing:3px;text-transform:uppercase;color:var(--violet);
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+    }
+    .hero h1{
+      font-weight:900;text-transform:uppercase;
+      font-size:clamp(2.7rem,11vw,7.4rem);line-height:.88;letter-spacing:-.03em;
+    }
+    .hero h1 .bolt{
+      font-size:.55em;vertical-align:middle;
+      -webkit-text-fill-color:initial;color:#f59e0b;
+      filter:drop-shadow(0 0 18px rgba(245,158,11,.45));
+    }
+    .hero h1 .outline{
+      display:block;background:var(--grad-full);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero-sub{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;}
+    .hero-sub p{
+      font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;
+      color:var(--mut);max-width:540px;
+    }
+    .hero-cta{display:flex;gap:10px;flex-wrap:wrap;}
+    .hero-cta a{
+      font-family:'Space Mono',monospace;font-weight:700;font-size:12.5px;letter-spacing:1.5px;
+      text-transform:uppercase;text-decoration:none;border-radius:12px;padding:14px 22px;
+      background:#fff;color:var(--ink);border:2px solid #d9d9f2;
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .hero-cta a:first-child{background:var(--grad);border-color:transparent;color:#fff;box-shadow:var(--shadow-grad);}
+    .hero-cta a:hover{transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(19,19,54,.35);}
+    .hero-cta a:first-child:hover{box-shadow:var(--shadow-grad);}
+    .hero-cta a:active{transform:translate(1px,1px);box-shadow:none;}
+
+    /* ---------- SECTION HEADS ---------- */
+    .step-head{display:flex;align-items:baseline;gap:14px;margin:0 0 16px;}
+    .step-head .no{
+      font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+      letter-spacing:2px;color:var(--violet);white-space:nowrap;
+    }
+    .step-head h2{
+      font-size:clamp(1.6rem,4.8vw,2.4rem);font-weight:900;
+      text-transform:uppercase;letter-spacing:-.01em;line-height:1;
+    }
+    .step-head .rule{
+      flex:1;transform:translateY(-4px);height:3px;border:none;
+      background:linear-gradient(90deg,var(--ink) 45%,rgba(124,58,237,0));
+    }
+    .sec-note{
+      font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;
+      color:var(--mut);max-width:640px;margin:-4px 0 20px;
+    }
+
+    /* ---------- SERVER INFO ---------- */
+    .server-info{
+      background:linear-gradient(120deg,#f3efff,#e8f6ff);color:var(--ink);cursor:pointer;
+      border-radius:var(--r);border:1.5px solid #d9ccff;
+      display:flex;align-items:stretch;justify-content:space-between;
+      box-shadow:var(--shadow);overflow:hidden;
+    }
+    .si-main{padding:20px 22px;min-width:0;}
+    .si-label{
+      font-family:'Space Mono',monospace;font-size:10px;font-weight:700;
+      letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:6px;
+    }
+    .server-name{
+      font-weight:800;font-size:clamp(1rem,3.4vw,1.35rem);text-transform:uppercase;
+      letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+    }
+    .server-stats{
+      font-family:'Space Mono',monospace;font-size:12.5px;color:var(--mut);
+      margin-top:7px;display:flex;gap:8px;flex-wrap:wrap;
+    }
+    .change-server-btn{
+      background:var(--grad);color:#fff;border:none;cursor:pointer;
+      font-family:'Space Mono',monospace;font-weight:700;font-size:12px;
+      letter-spacing:2px;text-transform:uppercase;padding:0 clamp(16px,4vw,30px);
+      display:flex;align-items:center;gap:8px;white-space:nowrap;
+    }
+    .change-server-btn:active{filter:brightness(.93);}
+
+    /* ---------- SERVER SELECTION (dark plum sheet) ---------- */
+    .server-selection{
+      display:none;color:#fff;background:var(--dark-grad);
+      border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-top:12px;
+    }
+    .server-selection.open{display:block;animation:fadeUp .25s ease both;}
+    .ss-head{
+      display:flex;justify-content:space-between;align-items:center;
+      font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+      letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;
+    }
+    .ss-close{cursor:pointer;color:var(--red);font-size:15px;padding:4px 2px;}
+    .ss-search{
+      width:100%;margin:8px 0 12px;padding:13px 14px;border-radius:12px;
+      border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);
+      color:#fff;font-family:'Space Mono',monospace;font-size:13px;outline:none;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .ss-search::placeholder{color:rgba(255,255,255,.45);}
+    .ss-search:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,58,237,.25);}
+    .ss-filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+    .ss-filter{
+      padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.06);color:#cfcfe8;cursor:pointer;
+      font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;
+      letter-spacing:1.5px;text-transform:uppercase;transition:all .15s ease;
+    }
+    .ss-filter:hover{border-color:rgba(167,139,250,.65);color:#fff;}
+    .ss-filter.active{background:var(--grad);border-color:transparent;color:#fff;}
+    .server-grid{display:flex;flex-direction:column;}
+    .ss-empty{text-align:center;padding:18px 10px;color:#9ca3af;font-size:12px;letter-spacing:1px;}
+    .server-option{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding:15px 10px;min-height:60px;cursor:pointer;
+      border-top:1px solid var(--row-line);transition:background .12s ease;
+    }
+    .server-option:first-child{border-top:none;}
+    .server-option:hover{background:rgba(255,255,255,.05);}
+    .server-option.selected{background:rgba(124,58,237,.20);box-shadow:inset 4px 0 0 var(--violet);}
+    .server-option.is-disabled{opacity:.45;cursor:not-allowed;}
+    .server-option.is-disabled:hover{background:transparent;}
+    .so-left{display:flex;align-items:center;gap:12px;min-width:0;}
+    .so-emoji{
+      width:40px;height:40px;border-radius:10px;flex:none;
+      background:rgba(124,58,237,.25);display:flex;align-items:center;justify-content:center;
+      font-size:20px;
+    }
+    .so-info{min-width:0;}
+    .so-name{
+      font-weight:800;font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .so-desc{
+      font-size:11.5px;color:#b9b9d6;margin-top:2px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .so-right{text-align:right;flex-shrink:0;}
+    .so-meta{
+      font-family:'Space Mono',monospace;font-size:10.5px;color:#cfcfe8;
+      display:flex;align-items:center;gap:6px;justify-content:flex-end;white-space:nowrap;
+    }
+    .so-dot{width:8px;height:8px;border-radius:50%;flex:none;}
+    .so-dot.on{background:var(--green);box-shadow:0 0 8px var(--green);}
+    .so-dot.off{background:var(--red);}
+    .so-check{color:var(--cyan);font-size:12px;margin-top:5px;}
+
+    /* ---------- INFO BOX ---------- */
+    .info-box{
+      display:flex;gap:14px;align-items:flex-start;
+      border:1.5px solid #d9ccff;border-radius:14px;padding:16px 18px;
+      background:#f3efff;margin-bottom:20px;
+    }
+    .info-box i{
+      font-size:18px;margin-top:1px;color:#fff;background:var(--grad);
+      width:38px;height:38px;border-radius:10px;flex:none;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .info-box-text strong{display:block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+    .info-box-text p{font-size:13.5px;line-height:1.6;color:var(--mut);}
+
+    /* ---------- FORM ---------- */
+    .label{
+      display:block;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+      letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;
+    }
+    .input-wrap{position:relative;}
+    .input{
+      width:100%;border:2px solid #d9d9f2;border-radius:12px;background:#fff;color:var(--ink);
+      font-family:'Space Mono',monospace;font-size:17px;font-weight:700;letter-spacing:1px;
+      padding:16px 48px 16px 16px;outline:none;appearance:none;-webkit-appearance:none;
+      transition:box-shadow .12s ease, border-color .12s ease;
+    }
+    .input::placeholder{color:#b6bcc7;}
+    .input:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,58,237,.20);}
+    .input-icon{
+      position:absolute;right:16px;top:50%;transform:translateY(-50%);
+      font-size:18px;color:var(--violet);pointer-events:none;
+    }
+    .action-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+    .btn{
+      border-radius:12px;cursor:pointer;font-family:'Space Mono',monospace;font-weight:700;
+      font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;padding:16px 12px;
+      display:flex;align-items:center;justify-content:center;gap:9px;
+      transition:transform .1s ease, box-shadow .1s ease, opacity .15s ease, filter .1s ease;
+      background:#fff;color:var(--ink);width:100%;border:2px solid #d9d9f2;
+    }
+    .btn-generate{background:var(--grad);border-color:transparent;color:#fff;box-shadow:var(--shadow-grad);}
+    .btn-generate:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.05);}
+    .btn-secondary{background:var(--ink);border-color:var(--ink);color:#fff;}
+    .btn-secondary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(19,19,54,.5);}
+    .btn:active:not(:disabled){transform:translate(1px,1px);box-shadow:none;}
+    .btn:disabled{opacity:.28;cursor:not-allowed;box-shadow:none;}
+    .btn-copy{background:var(--ink);border-color:var(--ink);color:#fff;margin-top:12px;display:none;}
+
+    /* ---------- LOADING ---------- */
+    .loading{display:none;text-align:center;padding:20px 0 4px;}
+    .spinner{
+      width:38px;height:38px;margin:0 auto;border-radius:50%;
+      border:4px solid #ddd8fa;border-top-color:var(--violet);
+      animation:spin .7s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    /* ---------- CODE BOX ---------- */
+    .code-box{
+      margin-top:18px;border-radius:var(--r);background:var(--dark-grad);color:#fff;
+      min-height:118px;display:flex;align-items:center;justify-content:center;
+      padding:22px 16px;text-align:center;
+    }
+    .code-box.has-code{box-shadow:inset 0 0 0 3px var(--green),var(--shadow-grad);}
+    .code-box.has-error{box-shadow:inset 0 0 0 3px var(--red);}
+    .code-placeholder{
+      font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2.5px;
+      text-transform:uppercase;color:var(--mut-dark);
+    }
+    .code-value{
+      font-family:'Space Mono',monospace;font-weight:700;
+      font-size:clamp(1.5rem,6vw,2.9rem);letter-spacing:.32em;text-indent:.32em;
+      word-break:break-all;line-height:1.25;
+    }
+    .code-error{
+      font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;
+      letter-spacing:.5px;color:#fecaca;max-width:420px;
+    }
+
+    /* ---------- WAIT STATUS ---------- */
+    .wait-status{
+      display:none;align-items:center;justify-content:center;gap:8px;
+      margin-top:12px;font-family:'Space Mono',monospace;font-size:11.5px;
+      color:var(--mut);text-align:center;
+    }
+    .wait-status.show{display:flex;}
+    .wait-dots{display:inline-flex;gap:5px;}
+    .wait-dots span{
+      width:7px;height:7px;border-radius:50%;background:var(--violet);
+      animation:waitPulse 1.4s ease-in-out infinite;
+    }
+    .wait-dots span:nth-child(2){animation-delay:.2s;}
+    .wait-dots span:nth-child(3){animation-delay:.4s;}
+    @keyframes waitPulse{
+      0%,100%{transform:scale(.6);opacity:.4;}
+      50%{transform:scale(1.15);opacity:1;box-shadow:0 0 12px var(--violet);}
+    }
+
+    /* ---------- CONNECTED BANNER ---------- */
+    .connected-banner{
+      margin-top:18px;border-radius:var(--r);
+      background:linear-gradient(135deg,#0e9f6e,#0e7a5f);color:#fff;
+      padding:24px 20px;box-shadow:0 14px 28px -12px rgba(14,122,95,.55);
+    }
+    .connected-banner i{font-size:30px;color:#a7f3d0;}
+    .connected-banner h3{
+      font-size:clamp(1.15rem,4vw,1.5rem);font-weight:900;text-transform:uppercase;
+      margin:10px 0 6px;letter-spacing:.3px;
+    }
+    .connected-banner p{font-size:13.5px;color:#d1fae5;line-height:1.6;}
+    .unpair-btn{
+      margin-top:14px;background:rgba(255,255,255,.18);
+      border:1.5px solid rgba(255,255,255,.55);color:#fff;cursor:pointer;
+      padding:10px 18px;border-radius:10px;font-family:'Space Mono',monospace;
+      font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+      transition:background .15s ease;
+    }
+    .unpair-btn:hover{background:rgba(255,255,255,.3);}
+
+    /* ---------- FEATURES (dark plum band) ---------- */
+    .band{
+      background:
+        radial-gradient(620px 280px at 92% -50px, rgba(124,58,237,.35), transparent 65%),
+        radial-gradient(500px 260px at -80px 110%, rgba(6,182,212,.18), transparent 65%),
+        linear-gradient(165deg,#1d1445,#131336 75%);
+      color:#fff;margin-top:clamp(48px,7vw,80px);padding:clamp(40px,6vw,64px) 0;
+    }
+    .band .step-head .no{color:#c4b5fd;}
+    .band .step-head .rule{background:linear-gradient(90deg,#fff 45%,rgba(124,58,237,0));}
+    .band .sec-note{color:#cfcfe8;}
+    .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .feat{
+      background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;padding:22px 20px;min-height:172px;
+      transition:transform .15s ease, border-color .15s ease;
+    }
+    .feat:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.65);}
+    .feat i{
+      font-size:20px;color:#fff;background:var(--grad);
+      width:46px;height:46px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .feat h3{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;}
+    .feat p{font-size:13px;line-height:1.65;color:#c7c7e4;}
+    .feat .idx{
+      font-family:'Space Mono',monospace;font-size:11px;color:#a5a5cc;
+      letter-spacing:2px;float:right;
+    }
+
+    /* ---------- HOW IT WORKS ---------- */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    .step-card{
+      background:#fff;border:1px solid #e3e3f7;border-radius:var(--r);
+      padding:22px 20px;transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+    .step-card .big{
+      font-weight:900;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1;
+      background:var(--grad-full);-webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .step-card h3{font-size:14.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;}
+    .step-card p{font-size:13.5px;line-height:1.65;color:var(--mut);}
+
+    /* ---------- CHANNEL STRIP ---------- */
+    .channel-strip{
+      border-radius:var(--r);padding:24px 22px;display:flex;
+      justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+      background:var(--grad-full);color:#fff;box-shadow:var(--shadow-grad);
+    }
+    .channel-strip h3{font-size:clamp(1.05rem,3.6vw,1.4rem);font-weight:900;text-transform:uppercase;}
+    .channel-strip p{font-family:'Space Mono',monospace;font-size:12px;color:#e0e7ff;margin-top:5px;}
+    .channel-strip a{
+      font-family:'Space Mono',monospace;font-weight:700;font-size:12.5px;
+      letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
+      background:#fff;color:var(--violet);padding:14px 22px;white-space:nowrap;
+      border-radius:12px;transition:transform .12s ease;
+    }
+    .channel-strip a:hover{transform:translateY(-2px);}
+
+    /* ---------- FOOTER ---------- */
+    .footer{
+      margin-top:clamp(48px,7vw,72px);border-top:2px solid #d9d9f2;
+      padding:20px 0 38px;font-family:'Space Mono',monospace;font-size:11.5px;
+      letter-spacing:2px;text-transform:uppercase;color:var(--mut);text-align:center;
+    }
+    .footer span{color:var(--violet);font-weight:700;}
+
+    /* ---------- TOAST ---------- */
+    .toast{
+      position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(140px);
+      padding:13px 20px;border-radius:12px;background:var(--ink);color:#fff;
+      font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+      letter-spacing:1px;z-index:200;max-width:92vw;text-align:center;
+      box-shadow:0 18px 40px -14px rgba(19,19,54,.6);
+      border-left:4px solid var(--violet);
+      transition:transform .3s cubic-bezier(.4,0,.2,1);pointer-events:none;
+    }
+    .toast.show{transform:translateX(-50%) translateY(0);}
+    .toast.error{border-left-color:var(--red);}
+    .toast.success{border-left-color:var(--green);}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:760px){
+      .feat-grid{grid-template-columns:1fr;}
+      .steps{grid-template-columns:1fr;}
+      .hero-sub{flex-direction:column;align-items:flex-start;}
+      .action-btn-row{grid-template-columns:1fr;}
+      .server-info{flex-direction:column;}
+      .change-server-btn{width:100%;padding:16px;justify-content:center;}
+      .channel-strip{flex-direction:column;align-items:flex-start;}
+      .channel-strip a{width:100%;text-align:center;}
+    }
+    @media (max-width:520px){
+      .topbar nav{display:none;}
+      .server-selection{padding:16px;}
+      .code-value{letter-spacing:.22em;text-indent:.22em;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">ARSLAN—MD ⚡</div>
+    <nav>
+      <a href="#panel">Panel</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+    </nav>
+  </div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-eyebrow">
+        <span>Official Linking Panel</span>
+        <span>Multi-Server Bot</span>
+      </div>
+      <h1>ARSLAN-MD <span class="bolt">⚡</span><span class="outline">Multi Bot</span></h1>
+      <div class="hero-sub">
+        <p>One panel, ten nodes. Choose a free server, enter your WhatsApp number, and your bot is linked in under a minute.</p>
+        <div class="hero-cta">
+          <a href="#panel">Link Your Bot</a>
+          <a href="#features">See Features</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- PANEL -->
+    <section class="section" id="panel">
+
+      <div class="step-head">
+        <div class="no">Step / 01</div>
+        <h2>Select Node</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="server-info" id="serverInfo">
+        <div class="si-main">
+          <div class="si-label">Current Node — tap to change</div>
+          <span class="server-name" id="currentServerName">Select Deployment Node</span>
+          <div class="server-stats">
+            <span id="activeCount">Active: --</span>
+            <span>•</span>
+            <span id="serverLimit">Limit: --</span>
+          </div>
+        </div>
+        <button type="button" class="change-server-btn" id="changeServerBtn">
+          Select <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- SERVER SELECTION -->
+      <div class="server-selection" id="serverSelection">
+        <div class="ss-head">
+          <span>Available Servers</span>
+          <span class="ss-close" id="ssClose"><i class="fas fa-times"></i></span>
+        </div>
+        <input type="text" id="serverSearch" class="ss-search" placeholder="Search server by name...">
+        <div class="ss-filters" id="ssFilters">
+          <button type="button" class="ss-filter active" data-filter="all">All</button>
+          <button type="button" class="ss-filter" data-filter="online">Online</button>
+          <button type="button" class="ss-filter" data-filter="offline">Offline</button>
+        </div>
+        <div class="server-grid" id="serverGrid">
+          <div class="ss-empty mono">Fetching servers...</div>
+        </div>
+      </div>
+
+      <div class="step-head" style="margin-top:clamp(30px,5vw,46px);">
+        <div class="no">Step / 02</div>
+        <h2>Link Bot</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div id="pairingFormContainer">
+
+        <div class="info-box">
+          <i class="fas fa-shield-halved"></i>
+          <div class="info-box-text">
+            <strong>System Mainframe Server</strong>
+            <p>Connection socket is ready. Enter your number to get a Pairing Code. Country code zaroor include karein (e.g. 923xxxxxxxxx).</p>
+          </div>
+        </div>
+
+        <form id="pairForm">
+          <div class="form-group">
+            <label class="label" for="phoneNumber">Your WhatsApp Number</label>
+            <div class="input-wrap">
+              <input type="tel" id="phoneNumber" class="input" placeholder="923xxxxxxxxx" pattern="[0-9]+" maxlength="15" autocomplete="off" required>
+              <i class="fas fa-fingerprint input-icon"></i>
+            </div>
+          </div>
+
+          <div class="action-btn-row">
+            <button type="submit" class="btn btn-generate" id="generateBtn" disabled>
+              <i class="fas fa-bolt"></i> Pairing Code
+            </button>
+            <button type="button" class="btn btn-secondary" id="refreshBtn" disabled>
+              <i class="fas fa-sync-alt"></i> Refresh Status
+            </button>
+          </div>
+
+          <div class="loading" id="loading"><div class="spinner"></div></div>
+
+          <div class="code-box" id="codeBox">
+            <div class="code-placeholder">Awaiting pairing request...</div>
+          </div>
+
+          <div class="wait-status" id="waitStatus"></div>
+
+          <button type="button" class="btn btn-copy" id="copyBtn">
+            <i class="fas fa-copy"></i> Copy Pairing Code
+          </button>
+
+          <div class="connected-banner" id="connectedBanner" style="display:none;"></div>
+        </form>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="band" id="features">
+    <div class="container" style="padding-top:0;">
+      <div class="step-head">
+        <h2>Features</h2>
+        <div class="rule"></div>
+      </div>
+      <p class="sec-note">Linking is just the door. Once your number is connected, the full ARSLAN-MD system wakes up on your WhatsApp — protection, automation and downloads, all controlled by simple commands.</p>
+
+      <div class="feat-grid">
+        <div class="feat">
+          <div class="idx">F—01</div>
+          <i class="fas fa-trash-can"></i>
+          <h3>Anti-Delete</h3>
+          <p>Deleted messages and media are recovered and sent back to you — nothing disappears silently.</p>
+        </div>
+        <div class="feat">
+          <div class="idx">F—02</div>
+          <i class="fas fa-eye"></i>
+          <h3>Status Guard</h3>
+          <p>View and save statuses, control who gets seen, and catch status mentions automatically.</p>
+        </div>
+        <div class="feat">
+          <div class="idx">F—03</div>
+          <i class="fas fa-users-gear"></i>
+          <h3>Group Shield</h3>
+          <p>Anti-link, anti-bad words, welcome and goodbye messages, admin events and promotion protection for your groups.</p>
+        </div>
+        <div class="feat">
+          <div class="idx">F—04</div>
+          <i class="fas fa-cloud-arrow-down"></i>
+          <h3>Downloads</h3>
+          <p>Video, song and sticker tools fetch media fast and stream big files without choking the bot.</p>
+        </div>
+        <div class="feat">
+          <div class="idx">F—05</div>
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <h3>Auto Magic</h3>
+          <p>Auto sticker, auto reply, auto react and smart presence keep your account alive around the clock.</p>
+        </div>
+        <div class="feat">
+          <div class="idx">F—06</div>
+          <i class="fas fa-server"></i>
+          <h3>Ten Nodes</h3>
+          <p>Your session runs on a load-balanced fleet. One node busy? Pick another and keep moving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="step-head">
+        <div class="no">Guide / 3 Steps</div>
+        <h2>How It Works</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="big">01</div>
+          <h3>Pick A Node</h3>
+          <p>Open the server list in the panel and choose any node that shows Online with free slots.</p>
+        </div>
+        <div class="step-card">
+          <div class="big">02</div>
+          <h3>Enter Number</h3>
+          <p>Type your WhatsApp number with country code, then request your pairing code.</p>
+        </div>
+        <div class="step-card">
+          <div class="big">03</div>
+          <h3>Confirm On Phone</h3>
+          <p>On your phone: WhatsApp &gt; Linked Devices &gt; Link a Device. Enter the code — done.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANNEL -->
+    <section class="section">
+      <div class="channel-strip">
+        <div>
+          <h3>ARSLAN TECH'S — Official Channel</h3>
+          <p>Updates, new features and server notices land there first.</p>
+        </div>
+        <a href="https://whatsapp.com/channel/0029VbDCycsAYlUGNvDTtK2F" target="_blank" rel="noopener">Follow Channel</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      ARSLAN-MD ⚡ | By <span>ARSLAN TECH'S</span>
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+  /* ============================================================
+     ARSLAN-MD MULTI-SERVER PAIRING — FRONTEND LOGIC
+     ============================================================ */
+
+  const state = {
+    servers: [],
+    stats: {},
+    selected: null,
+    number: null,
+    code: null,
+    polling: null,
+    pollSeconds: 0,
+    filter: 'all',
+    search: '',
+    pairing: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  /* ---------- TOAST ---------- */
+  let toastTimer;
+  function toast(msg, type = 'info') {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = 'toast'; }, 2800);
+  }
+
+  /* ---------- API ---------- */
+  async function apiFetch(url, options = {}, timeoutMs = 15000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...options, signal: ctrl.signal });
+      let data = null;
+      try { data = await res.json(); }
+      catch { data = { success: false, error: 'Invalid JSON response' }; }
+      return { ok: res.ok, status: res.status, data };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function makeOpts(method, body) {
+    const opts = { method, headers: { 'Accept': 'application/json' } };
+    if (method !== 'GET' && method !== 'HEAD') {
+      opts.headers['Content-Type'] = 'application/json';
+    }
+    if (body) opts.body = JSON.stringify(body);
+    return opts;
+  }
+
+  async function callServer(server, endpoint, method = 'GET', body = null) {
+    const base = (server.baseUrl || '').replace(/\/$/, '');
+
+    // 1) DIRECT
+    try {
+      const res = await apiFetch(base + endpoint, makeOpts(method, body), 15000);
+      return res;
+    } catch (e) {
+      // CORS / network -> fallback proxy
+    }
+
+    // 2) PROXY FALLBACK (Vercel server.js)
+    try {
+      const res = await apiFetch(endpoint + '/' + server.id, makeOpts(method, body), 20000);
+      return res;
+    } catch (e2) {
+      throw new Error('Server unreachable');
+    }
+  }
+
+  function translateError(err) {
+    const map = {
+      'Number is required': 'Number zaroori hai. Country code ke saath daalein.',
+      'Invalid number': 'Galat number format! Country code ke saath, bina + ya space ke. Example: 923046490245',
+      'Max sessions reached': 'Server full hai! Max sessions reach ho gaye. Doosra server try karein.',
+      'Bot offline': 'Bot abhi offline hai. Thodi der baad try karein.',
+      'Server not found': 'Server nahi mila. Page refresh karein.',
+      'Server unreachable': 'Server se connect nahi ho saka. Net check karein ya doosra server try karein.'
+    };
+    return map[err] || `Error: ${err}`;
+  }
+
+  function validateNumber(num) {
+    if (!num) return 'Number daalein.';
+    if (!/^\d+$/.test(num)) return 'Sirf digits daalein (no +, no spaces, no dashes).';
+    if (num.length < 10 || num.length > 15) return 'Number 10 se 15 digits ka hona chahiye. Example: 923046490245';
+    if (num.startsWith('0')) return 'Country code se shuru karein (0 se nahi). Example: 923046490245';
+    return null;
+  }
+
+  /* ---------- LOAD SERVERS ---------- */
+  async function loadServers() {
+    for (const url of ['/api/servers', '/servers.json']) {
+      try {
+        const res = await apiFetch(url, {}, 8000);
+        if (res.ok && Array.isArray(res.data)) return res.data;
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  async function fetchStat(server) {
+    try {
+      const res = await callServer(server, '/api/status');
+      if (res.ok && res.data && res.data.success) {
+        return {
+          online: true,
+          total: res.data.totalSessions ?? 0,
+          max: res.data.maxSessions ?? server.maxSessions ?? 10,
+          sessions: res.data.sessions || []
+        };
+      }
+    } catch (e) {}
+    return { online: false, total: 0, max: server.maxSessions ?? 10, sessions: [] };
+  }
+
+  async function loadStats() {
+    const onlineServers = state.servers.filter(s => s.status === 'online');
+    await Promise.all(onlineServers.map(async (s) => {
+      state.stats[s.id] = await fetchStat(s);
+    }));
+    renderServerList();
+    renderServerInfo();
+    updateActionButtons();
+  }
+
+  /* ---------- RENDER ---------- */
+  function renderServerList() {
+    const grid = $('serverGrid');
+    const q = state.search.trim().toLowerCase();
+
+    if (!state.servers.length) {
+      grid.innerHTML = '<div class="ss-empty mono">No servers found. Check servers.json.</div>';
+      return;
+    }
+
+    const list = state.servers.filter((s) => {
+      const hay = `${s.name} ${s.description} ${s.id}`.toLowerCase();
+      if (q && !hay.includes(q)) return false;
+      if (state.filter === 'online' && s.status !== 'online') return false;
+      if (state.filter === 'offline' && s.status !== 'offline') return false;
+      return true;
+    });
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="ss-empty mono">Koi server nahi mila.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map((s) => {
+      const stat = state.stats[s.id];
+      const liveOnline = s.status === 'online' && (!stat || stat.online);
+      const active = liveOnline ? (stat?.total ?? 0) : 0;
+      const limit = stat?.max ?? s.maxSessions ?? 10;
+      const isSelected = state.selected && state.selected.id === s.id;
+      const usersText = liveOnline ? `${active}/${limit}` : 'Offline';
+
+      return `
+        <div class="server-option ${isSelected ? 'selected' : ''} ${liveOnline ? '' : 'is-disabled'}" data-id="${s.id}">
+          <div class="so-left">
+            <div class="so-emoji">${s.emoji || '🤖'}</div>
+            <div class="so-info">
+              <div class="so-name">${escapeHTML(s.name || 'Server')}</div>
+              <div class="so-desc">${escapeHTML(s.description || '')}</div>
+            </div>
+          </div>
+          <div class="so-right">
+            <div class="so-meta">
+              <span class="so-dot ${liveOnline ? 'on' : 'off'}"></span>
+              ${liveOnline ? 'Online' : 'Offline'} · 👥 ${usersText}
+            </div>
+            ${isSelected ? '<i class="fas fa-check so-check"></i>' : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderServerInfo() {
+    const s = state.selected;
+    if (!s) {
+      $('currentServerName').textContent = 'Select Deployment Node';
+      $('activeCount').textContent = 'Active: --';
+      $('serverLimit').textContent = 'Limit: --';
+      return;
+    }
+
+    $('currentServerName').textContent = `${s.emoji || '🤖'} ${s.name}`;
+    const stat = state.stats[s.id];
+    const liveOnline = s.status === 'online' && (!stat || stat.online);
+    const active = liveOnline ? (stat?.total ?? '--') : '--';
+    const limit = stat?.max ?? s.maxSessions ?? '--';
+
+    $('activeCount').textContent = `Active: ${active}`;
+    $('serverLimit').textContent = `Limit: ${limit}`;
+  }
+
+  /* ---------- SHEET ---------- */
+  function toggleSheet() {
+    const sheet = $('serverSelection');
+    sheet.classList.toggle('open');
+    if (sheet.classList.contains('open')) {
+      setTimeout(() => $('serverSearch').focus(), 60);
+    }
+  }
+
+  function closeSheet() {
+    $('serverSelection').classList.remove('open');
+  }
+
+  /* ---------- SELECT SERVER ---------- */
+  function selectServer(server) {
+    state.selected = server;
+    stopPolling();
+    resetPairUI(true);
+    closeSheet();
+    renderServerInfo();
+    renderServerList();
+    updateActionButtons();
+  }
+
+  function updateActionButtons() {
+    const has = !!state.selected;
+    $('generateBtn').disabled = !has || state.pairing;
+    $('refreshBtn').disabled = !has || state.pairing;
+  }
+
+  /* ---------- LOADING ---------- */
+  function showLoading(show) {
+    $('loading').style.display = show ? 'block' : 'none';
+    state.pairing = show;
+    updateActionButtons();
+  }
+
+  /* ---------- RESET ---------- */
+  function resetPairUI(clearInput) {
+    stopPolling();
+    showLoading(false);
+
+    const box = $('codeBox');
+    box.style.display = '';
+    box.classList.remove('has-code', 'has-error');
+    box.innerHTML = '<div class="code-placeholder">Awaiting pairing request...</div>';
+
+    $('copyBtn').style.display = 'none';
+    $('copyBtn').innerHTML = '<i class="fas fa-copy"></i> Copy Pairing Code';
+
+    const ws = $('waitStatus');
+    ws.classList.remove('show');
+    ws.innerHTML = '';
+
+    const banner = $('connectedBanner');
+    banner.style.display = 'none';
+    banner.innerHTML = '';
+
+    state.code = null;
+    state.pollSeconds = 0;
+
+    if (clearInput) {
+      $('phoneNumber').value = '';
+      state.number = null;
+    }
+
+    updateActionButtons();
+  }
+
+  /* ---------- ERROR ---------- */
+  function showError(msg) {
+    const box = $('codeBox');
+    box.style.display = '';
+    box.classList.remove('has-code');
+    box.classList.add('has-error');
+    box.innerHTML = `<div class="code-error">${escapeHTML(msg)}</div>`;
+    $('copyBtn').style.display = 'none';
+    $('waitStatus').classList.remove('show');
+    toast(msg, 'error');
+  }
+
+  /* ---------- CODE ---------- */
+  function renderCode(code) {
+    const box = $('codeBox');
+    box.style.display = '';
+    box.classList.remove('has-error');
+    box.classList.add('has-code');
+    box.innerHTML = `<div class="code-value">${escapeHTML(code)}</div>`;
+
+    const copyBtn = $('copyBtn');
+    copyBtn.style.display = 'flex';
+    copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Pairing Code';
+
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(state.code || '');
+        toast('Pairing code copied!', 'success');
+        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Pairing Code';
+        }, 2000);
+      } catch (e) {
+        toast('Copy fail ho gaya. Code manually copy karein.', 'error');
+      }
+    };
+  }
+
+  /* ---------- PAIR SUBMIT ---------- */
+  async function onPairSubmit(e) {
+    e.preventDefault();
+
+    if (!state.selected) {
+      toast('Pehle server select karein.', 'error');
+      return;
+    }
+
+    const raw = $('phoneNumber').value.trim();
+    const err = validateNumber(raw);
+    if (err) {
+      showError(err);
+      return;
+    }
+
+    state.number = raw;
+    showLoading(true);
+    $('waitStatus').classList.remove('show');
+
+    // reset code box while requesting
+    const box = $('codeBox');
+    box.style.display = '';
+    box.classList.remove('has-code', 'has-error');
+    box.innerHTML = '<div class="code-placeholder">Requesting pairing code...</div>';
+    $('copyBtn').style.display = 'none';
+
+    try {
+      // 1) Already paired?
+      try {
+        const st = await callServer(state.selected, '/api/status');
+        if (st.ok && st.data && st.data.success && Array.isArray(st.data.sessions)) {
+          const existing = st.data.sessions.find((x) => x.number === raw && x.status === 'connected');
+          if (existing) {
+            showLoading(false);
+            showConnected(existing.name || raw, true, state.selected);
+            return;
+          }
+        }
+      } catch (e) {
+        // ignore, continue to pair
+      }
+
+      // 2) Request code
+      const pr = await callServer(state.selected, '/api/pair', 'POST', { number: raw });
+      showLoading(false);
+
+      if (!pr.ok || !pr.data || !pr.data.success) {
+        const eMsg = (pr.data && pr.data.error) || 'Unknown error';
+        showError(translateError(eMsg));
+        return;
+      }
+
+      const code = pr.data.code;
+      if (!code) {
+        showError('Pairing code nahi mila. Dobara try karein.');
+        return;
+      }
+
+      state.code = code;
+      renderCode(code);
+      startPolling(state.selected, raw);
+
+    } catch (err2) {
+      showLoading(false);
+      showError(translateError(err2.message || 'Server unreachable'));
+    }
+  }
+
+  /* ---------- POLLING ---------- */
+  function startPolling(server, number) {
+    stopPolling();
+    state.pollSeconds = 0;
+
+    const ws = $('waitStatus');
+    ws.classList.add('show');
+    ws.innerHTML = '<span class="wait-dots"><span></span><span></span><span></span></span>' +
+                   '<span>Waiting for pairing... (<b id="pollSeconds">0</b>s)</span>';
+
+    const tick = async () => {
+      if (state.selected !== server) {
+        stopPolling();
+        return;
+      }
+
+      state.pollSeconds += 3;
+      const el = $('pollSeconds');
+      if (el) el.textContent = state.pollSeconds;
+
+      if (state.pollSeconds > 120) {
+        stopPolling();
+        ws.classList.remove('show');
+        showError('Timeout! Pairing complete nahi hui. Dobara try karein.');
+        return;
+      }
+
+      try {
+        const res = await callServer(server, '/api/status');
+        if (res.ok && res.data && res.data.success && Array.isArray(res.data.sessions)) {
+          const me = res.data.sessions.find((x) => x.number === number && x.status === 'connected');
+          if (me) {
+            stopPolling();
+            showConnected(me.name || number, false, server);
+          }
+        }
+      } catch (e) {
+        // keep polling
+      }
+    };
+
+    state.polling = setInterval(tick, 3000);
+  }
+
+  function stopPolling() {
+    if (state.polling) {
+      clearInterval(state.polling);
+      state.polling = null;
+    }
+  }
+
+  /* ---------- CONNECTED ---------- */
+  function showConnected(name, already, server) {
+    stopPolling();
+    showLoading(false);
+
+    $('codeBox').style.display = 'none';
+    $('copyBtn').style.display = 'none';
+    $('waitStatus').classList.remove('show');
+
+    const banner = $('connectedBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = `
+      <i class="fas fa-circle-check"></i>
+      <h3>${already ? 'Already Linked!' : 'Device Linked Successfully!'}</h3>
+      <p>${already
+        ? `This number is already paired as <strong>${escapeHTML(name)}</strong> on ${escapeHTML(server.name)}.`
+        : `Welcome, <strong>${escapeHTML(name)}</strong>! Your WhatsApp bot is now connected on ${escapeHTML(server.name)}.`
+      }</p>
+      <button type="button" class="unpair-btn" id="unpairBtn">
+        <i class="fas fa-unlink"></i> Unpair / Logout
+      </button>
+    `;
+
+    $('unpairBtn').addEventListener('click', () => unpair(server));
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ---------- UNPAIR ---------- */
+  async function unpair(server) {
+    const ok = confirm('Kya aap waqai unpair karna chahte hain?');
+    if (!ok) return;
+
+    try {
+      const res = await callServer(server, '/api/unpair', 'POST', { number: state.number });
+      if (res.ok && res.data && res.data.success) {
+        toast('Unpaired successfully!', 'success');
+        resetPairUI(true);
+      } else {
+        toast('Unpair fail: ' + ((res.data && res.data.error) || 'Unknown'), 'error');
+      }
+    } catch (e) {
+      toast('Unpair fail ho gaya. Server unreachable.', 'error');
+    }
+  }
+
+  /* ---------- REFRESH ---------- */
+  async function refreshStatus() {
+    if (!state.selected) return;
+    $('refreshBtn').disabled = true;
+    toast('Refreshing server status...', 'info');
+    await loadStats();
+    $('refreshBtn').disabled = false;
+    toast('Server status refreshed!', 'success');
+  }
+
+  /* ---------- EVENTS ---------- */
+  function attachEvents() {
+    $('serverInfo').addEventListener('click', toggleSheet);
+    $('changeServerBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSheet();
+    });
+    $('ssClose').addEventListener('click', closeSheet);
+
+    $('serverSearch').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderServerList();
+    });
+
+    $('ssFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.ss-filter');
+      if (!btn) return;
+      document.querySelectorAll('.ss-filter').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.filter = btn.dataset.filter;
+      renderServerList();
+    });
+
+    $('serverGrid').addEventListener('click', (e) => {
+      const opt = e.target.closest('.server-option');
+      if (!opt || opt.classList.contains('is-disabled')) return;
+      const s = state.servers.find((x) => x.id === opt.dataset.id);
+      if (s) selectServer(s);
+    });
+
+    $('pairForm').addEventListener('submit', onPairSubmit);
+
+    $('phoneNumber').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    $('refreshBtn').addEventListener('click', refreshStatus);
+  }
+
+  /* ---------- INIT ---------- */
+  async function init() {
+    attachEvents();
+
+    state.servers = await loadServers();
+
+    if (!state.servers.length) {
+      $('serverGrid').innerHTML = '<div class="ss-empty mono">servers.json load nahi hua. Check file.</div>';
+      toast('servers.json load nahi hua', 'error');
+    } else {
+      const first = state.servers.find((s) => s.status === 'online') || state.servers[0];
+      state.selected = first;
+    }
+
+    renderServerList();
+    renderServerInfo();
+    updateActionButtons();
+
+    if (state.servers.length) {
+      loadStats();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
