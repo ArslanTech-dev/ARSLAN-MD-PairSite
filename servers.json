@@ -1,0 +1,102 @@
+[
+  {
+    "id": "arslan-md-1",
+    "name": "ARSLAN-MD V1",
+    "brand": "ARSLAN TECH'S",
+    "description": "Main Bot - Fast & Stable",
+    "baseUrl": "https://arslan-mdx.apps.bot-hosting.cloud",
+    "status": "online",
+    "emoji": "⚡",
+    "maxSessions": 10
+  },
+  {
+    "id": "arslan-md-2",
+    "name": "ARSLAN-MD V2",
+    "brand": "ARSLAN TECH'S",
+    "description": "Second Bot - Backup",
+    "baseUrl": "https://arslan-md-2.herokuapp.com",
+    "status": "online",
+    "emoji": "🔥",
+    "maxSessions": 100
+  },
+  {
+    "id": "arslan-md-3",
+    "name": "ARSLAN-MD V3",
+    "brand": "ARSLAN TECH'S",
+    "description": "Third Bot - Placeholder",
+    "baseUrl": "https://my-third-bot.apps.bot-hosting.cloud",
+    "status": "offline",
+    "emoji": "👑",
+    "maxSessions": 50
+  },
+  {
+    "id": "arslan-md-4",
+    "name": "ARSLAN-MD V4",
+    "brand": "ARSLAN TECH'S",
+    "description": "Fourth Bot - Placeholder",
+    "baseUrl": "https://my-fourth-bot.herokuapp.com",
+    "status": "offline",
+    "emoji": "💎",
+    "maxSessions": 25
+  },
+  {
+    "id": "arslan-md-5",
+    "name": "ARSLAN-MD V5",
+    "brand": "ARSLAN TECH'S",
+    "description": "Fifth Bot - Placeholder",
+    "baseUrl": "https://my-fifth-bot.apps.bot-hosting.cloud",
+    "status": "offline",
+    "emoji": "🌟",
+    "maxSessions": 30
+  },
+  {
+    "id": "arslan-md-6",
+    "name": "ARSLAN-MD V6",
+    "brand": "ARSLAN TECH'S",
+    "description": "Sixth Bot - Placeholder",
+    "baseUrl": "https://my-sixth-bot.herokuapp.com",
+    "status": "offline",
+    "emoji": "🚀",
+    "maxSessions": 40
+  },
+  {
+    "id": "arslan-md-7",
+    "name": "ARSLAN-MD V7",
+    "brand": "ARSLAN TECH'S",
+    "description": "Seventh Bot - Placeholder",
+    "baseUrl": "https://my-seventh-bot.apps.bot-hosting.cloud",
+    "status": "offline",
+    "emoji": "🎯",
+    "maxSessions": 20
+  },
+  {
+    "id": "arslan-md-8",
+    "name": "ARSLAN-MD V8",
+    "brand": "ARSLAN TECH'S",
+    "description": "Eighth Bot - Placeholder",
+    "baseUrl": "https://my-eighth-bot.herokuapp.com",
+    "status": "offline",
+    "emoji": "🏆",
+    "maxSessions": 15
+  },
+  {
+    "id": "arslan-md-9",
+    "name": "ARSLAN-MD V9",
+    "brand": "ARSLAN TECH'S",
+    "description": "Ninth Bot - Placeholder",
+    "baseUrl": "https://my-ninth-bot.apps.bot-hosting.cloud",
+    "status": "offline",
+    "emoji": "💫",
+    "maxSessions": 60
+  },
+  {
+    "id": "arslan-md-10",
+    "name": "ARSLAN-MD V10",
+    "brand": "ARSLAN TECH'S",
+    "description": "Tenth Bot - Placeholder",
+    "baseUrl": "https://my-tenth-bot.herokuapp.com",
+    "status": "offline",
+    "emoji": "🎁",
+    "maxSessions": 10
+  }
+]
