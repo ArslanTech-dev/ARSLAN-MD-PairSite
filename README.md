@@ -97,11 +97,25 @@
 
 <img src="https://media.giphy.com/media/L1R1tvI9svkIWwpVYr/giphy.gif" width="420" />
 
-<br/>
+<br/><br/>
+
+<img src="https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif" width="380" />
+&nbsp;&nbsp;
+<img src="https://media.giphy.com/media/13HgwGsXF0aiGY/giphy.gif" width="380" />
+
+</div>
 
 ### 🎨 Aesthetic Corner
 
-<img src="https://media.giphy.com/media/YSF1s2lR5o9T2/giphy.gif" width="300" />
+<div align="center">
+
+<img src="https://media.giphy.com/media/YSF1s2lR5o9T2/giphy.gif" width="320" />
+
+<br/>
+
+<img src="https://media.giphy.com/media/xUOwGhOrYP0jP6iUKw/giphy.gif" width="320" />
+&nbsp;&nbsp;
+<img src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" width="320" />
 
 <sub><i>☕ late-night coding sessions with a brown-haired anime girl keeping you company ☕</i></sub>
 
@@ -129,3 +143,170 @@
 ---
 
 ## 📂 Project Structure
+
+```
+arslan-md-pairing/
+├── 📄 package.json          # deps + Node 24.x
+├── 📄 server.js             # Express routes + proxy
+├── 📄 vercel.json           # minimal config
+├── 📄 README.md             # this file
+└── 📁 public/
+    ├── 📄 index.html        # ultra premium UI
+    └── 📄 servers.json      # all bot servers
+```
+
+---
+
+## 🚀 Deploy on Vercel (60 seconds)
+
+### 1. Fork / Clone
+
+```bash
+git clone https://github.com/YOUR-USERNAME/arslan-md-pairing.git
+cd arslan-md-pairing
+```
+
+### 2. Push to GitHub
+
+```bash
+git add .
+git commit -m "Initial commit"
+git push origin main
+```
+
+### 3. Import on Vercel
+
+- Open [vercel.com/new](https://vercel.com/new)
+- Select your repo
+- **Framework Preset:** `Other`
+- **Build Command:** *(empty)*
+- **Output Directory:** *(empty)*
+- Click **Deploy** 🎉
+
+### 4. Confirm Node.js version
+
+- Vercel Dashboard → **Settings → Build & Deployment → Node.js Version**
+- Set to **`24.x`** (or `22.x`)
+- ⚠️ **`18.x` is disabled** — never use it on new deployments
+
+### 5. Done ✅
+
+Your site is live at:
+
+```
+https://arslan-md-pairing-xxxx.vercel.app
+```
+
+---
+
+## 🔧 Add a New Bot
+
+Edit `public/servers.json`, add an entry, push to GitHub. Vercel auto-redeploys.
+
+```json
+{
+  "id": "arslan-md-11",
+  "name": "ARSLAN-MD V11",
+  "brand": "ARSLAN TECH'S",
+  "description": "New Bot - Placeholder",
+  "baseUrl": "https://your-bot.example.com",
+  "status": "online",
+  "emoji": "🚀",
+  "maxSessions": 50
+}
+```
+
+No `index.html` changes needed — the panel reads `servers.json` at runtime. 🪄
+
+---
+
+## 🧪 Local Development
+
+```bash
+npm install
+npm start
+# → http://localhost:3000
+```
+
+Test API routes locally:
+
+```bash
+curl http://localhost:3000/api/servers
+curl http://localhost:3000/api/status/arslan-md-1
+curl -X POST http://localhost:3000/api/pair/arslan-md-1 \
+  -H "Content-Type: application/json" \
+  -d '{"number":"923046490245"}'
+```
+
+---
+
+## 📡 API Reference
+
+Each bot server should expose these endpoints:
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| `POST` | `/api/pair` | Request pairing code |
+| `GET`  | `/api/status` | List active sessions |
+| `POST` | `/api/unpair` | Logout a session |
+
+**Pair request body:**
+
+```json
+{ "number": "923046490245" }
+```
+
+**Success response:**
+
+```json
+{ "success": true, "code": "26368728", "number": "923046490245" }
+```
+
+The website calls these endpoints **directly** from the browser first, and falls back to the Vercel proxy (`/api/pair/:serverId`) if CORS blocks it.
+
+---
+
+## 🎨 Design Notes
+
+- **Theme:** Light lavender `#eef0ff` base + `#7c3aed` → `#2563eb` → `#06b6d4` gradient accents
+- **Typography:** `Inter` (body) + `Space Mono` (labels, codes)
+- **Code display:** Real pairing code is **hidden** — tap *Copy* to copy the formatted code. Only "ARSLANMD" shows on screen.
+- **Animations:** Auto-detects low-end devices and lightens particle counts
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repo
+2. Create a feature branch (`git checkout -b feat/amazing-feature`)
+3. Commit (`git commit -m 'Add amazing feature'`)
+4. Push (`git push origin feat/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+## 📢 Official Channel
+
+<div align="center">
+
+[![WhatsApp Channel](https://img.shields.io/badge/Join%20Channel-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VbDCycsAYlUGNvDTtK2F)
+
+</div>
+
+---
+
+## 📜 License
+
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:2563eb,100:7c3aed&height=140&section=footer&text=ARSLAN-MD&fontSize=36&fontColor=ffffff&animation=twinkling" width="100%" />
+
+**ARSLAN-MD ⚡ | By ARSLAN TECH'S**
+
+Made with 💜 in Pakistan 🇵🇰
+
+</div>
