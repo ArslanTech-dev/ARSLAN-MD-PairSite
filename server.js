@@ -1,7 +1,11 @@
 /**
- * ARSLAN-MD Multi-Server Pairing - Server Routes
- * Works on: Vercel (serverless) + Localhost + Heroku
- * Run locally: npm start  ->  http://localhost:3000
+ * ARSLAN-MD Multi-Server Pairing — Server Routes
+ * Works on Vercel (zero-config Express) + Localhost
+ * Run locally: npm start -> http://localhost:3000
+ *
+ * IMPORTANT (Vercel docs):
+ * - express.static() is IGNORED on Vercel. Static files must be in public/.
+ * - Vercel auto-detects Express from this file (module.exports = app).
  */
 
 const express = require('express');
@@ -13,10 +17,10 @@ const http = require('http');
 const app = express();
 app.use(express.json({ limit: '1mb' }));
 
-// Static files (index.html, servers.json, etc.)
-app.use(express.static(__dirname));
+// Local static serving (on Vercel this is ignored; CDN serves public/ automatically)
+app.use(express.static(path.join(__dirname, 'public')));
 
-const SERVERS_PATH = path.join(__dirname, 'servers.json');
+const SERVERS_PATH = path.join(__dirname, 'public', 'servers.json');
 
 function loadServers() {
   try {
@@ -28,7 +32,7 @@ function loadServers() {
 }
 
 /**
- * Low-level HTTPS/HTTP request proxy.
+ * Low-level HTTP/HTTPS proxy request.
  * Used for background routing so Heroku / Bot-Hosting works even if CORS fails.
  */
 function proxyRequest(baseUrl, apiPath, method = 'GET', body = null, timeoutMs = 30000) {
@@ -75,16 +79,11 @@ function proxyRequest(baseUrl, apiPath, method = 'GET', body = null, timeoutMs =
   });
 }
 
-// ---------- ROUTES ----------
+// ---------- API ROUTES ----------
 
-// GET /api/servers -> returns servers.json
+// GET /api/servers -> returns servers.json (from public/)
 app.get('/api/servers', (req, res) => {
   res.json(loadServers());
-});
-
-// GET /servers.json -> returns servers.json (static fallback)
-app.get('/servers.json', (req, res) => {
-  res.sendFile(SERVERS_PATH);
 });
 
 // GET /api/status/:serverId -> proxy to selected server's /api/status
@@ -132,9 +131,11 @@ app.post('/api/unpair/:serverId', async (req, res) => {
   }
 });
 
-// Catch-all -> serve index.html (SPA behavior)
+// Local-only catch-all: serve index.html for unknown non-API paths
+// On Vercel, static files in public/ take precedence automatically.
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  if (req.path.startsWith('/api/')) return res.status(404).json({ success: false, error: 'Not found' });
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // ---------- START (Local only) ----------
@@ -146,5 +147,5 @@ if (require.main === module) {
   });
 }
 
-// Export for Vercel / Heroku / serverless
+// Export for Vercel / serverless detection
 module.exports = app;
